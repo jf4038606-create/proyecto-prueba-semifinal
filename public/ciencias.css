@@ -3697,7 +3697,7 @@ section:target {
 @media screen and (max-width: 767px) {
 
     html {
-        scroll-padding-top: 125px;
+        scroll-padding-top: 140px;
     }
 
     body.pagina-ciencias {
@@ -3706,37 +3706,61 @@ section:target {
     }
 
     section {
-        scroll-margin-top: 125px;
+        scroll-margin-top: 140px;
     }
 
     img {
         max-width: 100%;
     }
 
+    .contenedor-formacion,
+    .contenedor-ciencias,
+    .contenedor-test,
+    .contenido-aprendizaje,
+    .contenedor-portada {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
 
     .encabezado-principal.header-ciencias {
         position: sticky;
         top: 0;
         z-index: 1000;
 
-        grid-template-columns: 53px minmax(0, 1fr);
-        grid-template-rows: auto auto;
+        display: grid;
+
+        grid-template-columns: 54px minmax(0, 1fr);
+
+        grid-template-areas:
+            "logo titulo"
+            "nav nav";
 
         align-items: center;
 
-        gap: 10px 13px;
+        column-gap: 13px;
+        row-gap: 11px;
 
-        padding: 12px 5%;
+        width: 100%;
 
-        background: rgba(255, 253, 248, 0.96);
+        padding: 11px 16px 12px;
 
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
+        background: rgba(255, 253, 248, 0.97);
+
+        border-bottom: 1px solid var(--borde-oro);
+
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
     }
 
     .header-ciencias .logo {
-        grid-column: 1;
-        grid-row: 1;
+        grid-area: logo;
+
+        display: grid;
+        place-items: center;
+
+        width: 54px;
+        height: 54px;
 
         justify-self: center;
     }
@@ -3746,119 +3770,126 @@ section:target {
     }
 
     .logo-institucion {
-        width: 51px;
-        height: 51px;
+        width: 50px;
+        height: 50px;
 
         padding: 3px;
 
         border-width: 1.5px;
-
-        box-shadow:
-            0 4px 12px rgba(21, 56, 47, 0.1),
-            0 0 0 3px rgba(255, 255, 255, 0.62);
     }
 
     .tema-proyecto {
-        grid-column: 2;
-        grid-row: 1;
+        grid-area: titulo;
 
+        display: block;
+
+        width: 100%;
         min-width: 0;
 
-        font-size: clamp(14px, 4vw, 18px);
+        color: var(--pino);
+
+        font-size: clamp(14px, 4vw, 17px);
         line-height: 1.35;
         letter-spacing: -0.3px;
 
         text-align: left;
+        text-wrap: balance;
     }
 
-
     .menu-navegacion {
-        grid-column: 1 / -1;
-        grid-row: 2;
+        grid-area: nav;
+
+        display: block;
 
         width: 100%;
         min-width: 0;
     }
 
     .menu-navegacion ul {
-        display: flex;
+        display: grid;
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
 
         align-items: center;
-        justify-content: space-between;
 
-        gap: 5px;
+        gap: 8px;
 
         width: 100%;
+
+        list-style: none;
     }
 
     .menu-navegacion li {
-        flex: 1;
+        width: 100%;
         min-width: 0;
     }
 
     .menu-navegacion a {
         display: flex;
-
         align-items: center;
         justify-content: center;
 
         width: 100%;
-        min-height: 40px;
+        min-height: 41px;
 
-        padding: 9px 7px;
+        padding: 9px 3px;
 
-        font-size: 12px;
+        color: var(--pino);
+
+        font-size: clamp(10px, 3vw, 12px);
+        font-weight: 700;
         line-height: 1.3;
 
         text-align: center;
+        white-space: nowrap;
 
         border-radius: 11px;
     }
 
     .menu-navegacion a::after {
+        left: 9px;
+        right: 9px;
         bottom: 4px;
-
-        left: 10px;
-        right: 10px;
     }
 
-
     .portada-principal.seccion-1 {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
         align-items: center;
         justify-items: center;
 
-        gap: 47px;
+        gap: 36px;
 
         min-height: auto;
 
-        padding: 58px 6% 75px;
+        padding: 57px 20px 65px;
 
         text-align: center;
     }
 
     .portada-principal.seccion-1::before {
-        top: -145px;
-        right: -190px;
+        top: -135px;
+        right: -185px;
 
-        width: 340px;
-        height: 340px;
+        width: 330px;
+        height: 330px;
     }
 
     .portada-principal.seccion-1::after {
-        bottom: -130px;
-        left: -100px;
+        bottom: -120px;
+        left: -110px;
 
-        width: 270px;
-        height: 270px;
+        width: 260px;
+        height: 260px;
 
         filter: blur(65px);
     }
 
     .contenedor-portada {
         width: 100%;
-        max-width: 560px;
+        max-width: 540px;
 
         margin: 0 auto;
     }
@@ -3867,7 +3898,6 @@ section:target {
         margin-bottom: 16px;
 
         font-size: clamp(49px, 13vw, 72px);
-
         line-height: 1.08;
         letter-spacing: -1.8px;
     }
@@ -3876,28 +3906,26 @@ section:target {
         width: 85px;
         height: 4px;
 
-        margin: 20px auto 21px;
+        margin: 19px auto 21px;
     }
 
     .contenedor-portada > span {
-        max-width: 480px;
+        max-width: 470px;
 
-        margin: 0 auto 17px;
+        margin: 0 auto 18px;
 
-        font-size: clamp(19px, 5vw, 23px);
-        line-height: 1.55;
+        font-size: clamp(18px, 5vw, 22px);
+        line-height: 1.5;
     }
 
     .contenedor-portada .explicacion {
-        max-width: 480px;
+        max-width: 490px;
 
         margin: 0 auto;
 
         font-size: 14px;
-        line-height: 1.9;
+        line-height: 1.85;
     }
-
-
 
     .imagen-principal-ciencias {
         width: min(100%, 340px);
@@ -3909,9 +3937,9 @@ section:target {
         width: 100%;
         max-width: 340px;
 
-        margin: 0 auto;
-
         aspect-ratio: 1 / 1;
+
+        margin: 0 auto;
 
         border-radius: 23px 48px 23px 48px;
     }
@@ -3941,7 +3969,6 @@ section:target {
         border-radius: inherit;
     }
 
-
     .concepto,
     .objetivos,
     .areas-conocimiento,
@@ -3951,27 +3978,27 @@ section:target {
     .aplicaciones-ciencias,
     .proyeccion-academica,
     .otras-especializaciones {
-        padding: 63px 6%;
+        padding: 58px 20px;
     }
 
     .areas-conocimiento::before,
     .competencias-ciencias::before,
     .otras-especializaciones::before {
-        top: 25px;
-        right: -160px;
+        top: 20px;
+        right: -155px;
 
-        width: 230px;
-        height: 280px;
+        width: 220px;
+        height: 270px;
     }
-
 
     .principales-areas,
     .contenido-objetivos,
     .encabezado-formacion,
     .encabezado-seccion-ciencias {
         width: 100%;
+        max-width: 540px;
 
-        margin: 0 auto 35px;
+        margin: 0 auto 34px;
 
         text-align: center;
     }
@@ -3983,13 +4010,11 @@ section:target {
     .encabezado-seccion-ciencias h2 {
         margin-bottom: 17px;
 
-        font-size: clamp(29px, 8vw, 36px);
-
+        font-size: clamp(28px, 7.5vw, 36px);
         line-height: 1.3;
         letter-spacing: -0.5px;
     }
 
-    .titulo-consiste::after,
     .titulo-objetivos::after,
     .titulo-areas::after,
     .encabezado-formacion h2::after,
@@ -3997,9 +4022,7 @@ section:target {
         width: 65px;
         height: 3px;
 
-        margin-top: 15px;
-        margin-right: auto;
-        margin-left: auto;
+        margin: 15px auto 0;
     }
 
     .introduccion-areas,
@@ -4018,18 +4041,20 @@ section:target {
     .etiqueta-formacion,
     .etiqueta-ciencias {
         margin-bottom: 15px;
+
         padding: 7px 13px;
 
         font-size: 10px;
-        letter-spacing: 1.3px;
+        letter-spacing: 1.2px;
+        line-height: 1.5;
     }
 
-
-
     .concepto.que-consiste {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 38px;
+        gap: 34px;
     }
 
     .imagen-explicacion {
@@ -4072,7 +4097,16 @@ section:target {
 
     .titulo-explicacion {
         width: 100%;
+
         text-align: left;
+    }
+
+    .titulo-consiste {
+        text-align: left;
+    }
+
+    .titulo-consiste::after {
+        margin-left: 0;
     }
 
     .titulo-explicacion .explicacion {
@@ -4086,8 +4120,6 @@ section:target {
         margin-top: 14px;
     }
 
-
-
     .contenido-objetivos {
         max-width: 540px;
     }
@@ -4097,9 +4129,11 @@ section:target {
     }
 
     .tarjetas {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 17px;
+        gap: 16px;
 
         width: 100%;
         max-width: 540px;
@@ -4108,13 +4142,15 @@ section:target {
     }
 
     .explicacion-article {
-        padding: 24px 22px 26px;
+        min-width: 0;
+
+        padding: 24px 21px 25px;
 
         border-radius: 17px 17px 27px 17px;
     }
 
     .explicacion-article .numeracion {
-        margin-bottom: 12px;
+        margin-bottom: 11px;
 
         font-size: 32px;
     }
@@ -4130,16 +4166,16 @@ section:target {
         line-height: 1.85;
     }
 
-
-
     .areas-conocimiento {
         overflow: hidden;
     }
 
     .areas-articles {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 19px;
+        gap: 18px;
 
         width: 100%;
         max-width: 540px;
@@ -4148,10 +4184,13 @@ section:target {
     }
 
     .areas {
+        min-width: 0;
+
         border-radius: 19px 19px 28px 19px;
     }
 
     .imagen-areas {
+        width: 100%;
         height: auto;
 
         aspect-ratio: 16 / 10;
@@ -4160,13 +4199,13 @@ section:target {
     }
 
     .tema-area {
-        margin: 20px 20px 9px;
+        margin: 19px 20px 9px;
 
         font-size: 20px;
     }
 
     .parrafo-articles-areas {
-        margin: 0 20px 23px;
+        margin: 0 20px 22px;
 
         font-size: 14px;
         line-height: 1.85;
@@ -4174,6 +4213,7 @@ section:target {
 
     .contenedor-formacion {
         width: 100%;
+        max-width: 100%;
     }
 
     .encabezado-formacion {
@@ -4181,19 +4221,27 @@ section:target {
     }
 
     .encabezado-categoria {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
         justify-items: center;
 
-        gap: 13px;
+        gap: 14px;
 
-        margin: 42px 0 20px;
-        padding: 23px 19px;
+        margin: 40px 0 20px;
+        padding: 22px 18px;
 
         border-left-width: 4px;
+
         border-radius: 0 19px 19px 0;
 
         text-align: center;
+    }
+
+    .encabezado-categoria::after {
+        width: 145px;
+        height: 145px;
     }
 
     .numero-seccion {
@@ -4216,13 +4264,17 @@ section:target {
     }
 
     .materias-formacion {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
         gap: 17px;
     }
 
     .tarjeta-materia {
-        padding: 25px 22px 26px;
+        min-width: 0;
+
+        padding: 24px 21px 25px;
 
         border-radius: 19px 19px 29px 19px;
     }
@@ -4251,29 +4303,29 @@ section:target {
         line-height: 1.85;
     }
 
-
-
     .cierre-formacion {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
         justify-items: center;
 
-        gap: 18px;
+        gap: 17px;
 
         margin-top: 38px;
-        padding: 29px 21px;
+        padding: 28px 20px;
 
-        border-radius: 23px;
+        border-radius: 22px;
 
         text-align: center;
     }
 
     .cierre-formacion::before {
-        top: -115px;
-        right: -150px;
+        top: -110px;
+        right: -140px;
 
-        width: 250px;
-        height: 250px;
+        width: 245px;
+        height: 245px;
     }
 
     .icono-cierre {
@@ -4294,22 +4346,25 @@ section:target {
         line-height: 1.85;
     }
 
-
     .rejilla-competencias {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
         gap: 17px;
     }
 
     .tarjeta-competencia {
-        padding: 24px 22px;
+        min-width: 0;
+
+        padding: 24px 21px;
 
         border-radius: 19px 19px 28px 19px;
     }
 
     .icono-competencia {
-        width: 55px;
-        height: 55px;
+        width: 56px;
+        height: 56px;
 
         margin-bottom: 17px;
 
@@ -4337,12 +4392,11 @@ section:target {
         line-height: 1.85;
     }
 
-
-
     .imagen-competencias {
         width: 100%;
         max-width: 540px;
 
+        height: auto;
         aspect-ratio: 4 / 3;
 
         margin: 32px auto 0;
@@ -4363,15 +4417,18 @@ section:target {
     }
 
     .imagen-competencias img {
+        width: 100%;
+        height: 100%;
+
         border-radius: 18px 9px 18px 9px;
     }
 
-
-
     .contenido-aprendizaje {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 32px;
+        gap: 29px;
     }
 
     .imagen-aprendizaje {
@@ -4388,16 +4445,31 @@ section:target {
         border-radius: 22px 42px 20px 20px;
     }
 
+    .imagen-aprendizaje::after {
+        top: 15px;
+        left: 15px;
+
+        width: 48px;
+        height: 48px;
+    }
+
     .etapas-aprendizaje {
-        gap: 14px;
+        display: flex;
+        flex-direction: column;
+
+        gap: 13px;
     }
 
     .etapa-cientifica {
+        display: grid;
+
         grid-template-columns: 43px minmax(0, 1fr);
 
-        gap: 14px;
+        align-items: start;
 
-        padding: 18px 15px;
+        gap: 13px;
+
+        padding: 17px 14px;
 
         border-radius: 15px;
     }
@@ -4424,41 +4496,55 @@ section:target {
 
     .nota-aprendizaje,
     .nota-carreras {
-        margin-top: 21px;
+        margin-top: 20px;
+
         padding: 15px 16px;
 
         font-size: 12px;
         line-height: 1.8;
     }
 
-
-
     .rejilla-aplicaciones {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 20px;
+        gap: 19px;
 
         width: 100%;
+        max-width: 540px;
+
+        margin: 0 auto;
     }
 
     .tarjeta-aplicacion {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
+
+        min-width: 0;
 
         border-radius: 20px;
     }
 
     .imagen-aplicacion {
         width: 100%;
+
         min-height: 0;
-        height: 215px;
+        height: auto;
+
+        aspect-ratio: 16 / 10;
     }
 
     .imagen-aplicacion img {
+        width: 100%;
         height: 100%;
     }
 
     .contenido-aplicacion {
-        padding: 22px 21px 25px;
+        min-width: 0;
+
+        padding: 22px 20px 24px;
     }
 
     .numero-aplicacion {
@@ -4478,22 +4564,27 @@ section:target {
         line-height: 1.85;
     }
 
-
     .rejilla-carreras {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
         gap: 17px;
+
+        width: 100%;
     }
 
     .tarjeta-carrera {
-        padding: 25px 22px;
+        min-width: 0;
+
+        padding: 24px 21px;
 
         border-radius: 19px;
     }
 
     .icono-carrera {
-        width: 56px;
-        height: 56px;
+        width: 57px;
+        height: 57px;
 
         margin-bottom: 17px;
 
@@ -4526,74 +4617,80 @@ section:target {
         line-height: 1.7;
     }
 
-
-
     .test-orientacion {
-        padding: 66px 6%;
+        padding: 59px 20px;
     }
 
     .test-orientacion::before {
         top: -125px;
-        right: -185px;
+        right: -180px;
 
-        width: 320px;
-        height: 320px;
+        width: 310px;
+        height: 310px;
     }
 
     .test-orientacion::after {
-        bottom: -125px;
-        left: -150px;
+        bottom: -120px;
+        left: -145px;
 
-        width: 270px;
-        height: 270px;
+        width: 260px;
+        height: 260px;
 
         filter: blur(65px);
     }
 
     .contenedor-test {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 43px;
+        gap: 36px;
     }
 
     .contenido-test {
         width: 100%;
+        min-width: 0;
+
         text-align: center;
     }
 
     .etiqueta-test {
-        margin-bottom: 17px;
+        margin-bottom: 16px;
         padding: 8px 13px;
 
         font-size: 10px;
-        letter-spacing: 1.4px;
+        letter-spacing: 1.2px;
     }
 
     .contenido-test h2 {
-        margin-bottom: 18px;
+        margin-bottom: 17px;
 
-        font-size: clamp(29px, 8vw, 37px);
-
+        font-size: clamp(28px, 7.5vw, 36px);
         line-height: 1.3;
     }
 
     .contenido-test p {
-        margin-bottom: 22px;
+        margin-bottom: 21px;
 
         font-size: 13px;
         line-height: 1.9;
     }
 
     .boton-test {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
         width: 100%;
         max-width: 350px;
 
         min-height: 53px;
 
         margin: 0 auto;
-        padding: 14px 17px;
+        padding: 13px 16px;
 
         font-size: 13px;
+        line-height: 1.5;
     }
 
     .texto-test {
@@ -4626,11 +4723,12 @@ section:target {
         border-radius: 18px;
     }
 
-
     .rejilla-especializaciones {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
-        gap: 22px;
+        gap: 21px;
 
         width: 100%;
         max-width: 540px;
@@ -4639,19 +4737,27 @@ section:target {
     }
 
     .tarjeta-especializacion {
-        border-radius: 23px;
+        min-width: 0;
+
+        border-radius: 22px;
     }
 
     .imagen-especializacion {
+        width: 100%;
         height: auto;
 
         aspect-ratio: 16 / 10;
     }
 
     .contenido-especializacion {
-        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
 
-        padding: 24px 22px 26px;
+        width: 100%;
+        min-width: 0;
+
+        padding: 23px 21px 25px;
     }
 
     .numero-especializacion {
@@ -4664,6 +4770,7 @@ section:target {
         margin-bottom: 10px;
 
         font-size: 21px;
+        line-height: 1.4;
     }
 
     .contenido-especializacion p {
@@ -4671,18 +4778,67 @@ section:target {
         line-height: 1.85;
     }
 
-
     .contenido-especializacion > a {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
         width: 100%;
         max-width: 100%;
 
         margin-top: 19px;
-        padding: 13px 16px;
+        padding: 12px 14px;
 
         font-size: 12px;
         line-height: 1.5;
+
+        text-align: center;
+        overflow-wrap: anywhere;
     }
 
+    .footer-ciencias {
+        margin-top: 0;
+
+        padding: 29px 21px;
+    }
+
+    .footer-contenido {
+        display: flex;
+
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+
+        gap: 17px;
+
+        width: 100%;
+    }
+
+    .footer-contenido > div,
+    .footer-derecha {
+        width: 100%;
+        max-width: 100%;
+
+        min-width: 0;
+
+        text-align: left;
+    }
+
+    .footer-contenido h3 {
+        font-size: 17px;
+    }
+
+    .footer-contenido p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .footer-derecha > span {
+        margin-top: 6px;
+
+        font-size: 11px;
+    }
 
     .tarjeta-materia,
     .areas,
@@ -4690,14 +4846,9 @@ section:target {
     .tarjeta-competencia,
     .tarjeta-carrera,
     .tarjeta-aplicacion,
-    .tarjeta-especializacion {
-        min-width: 0;
-    }
-
-    .contenido-portada,
-    .contenedor-test,
-    .contenedor-formacion,
-    .contenido-aprendizaje {
+    .tarjeta-especializacion,
+    .encabezado-categoria,
+    .etapa-cientifica {
         min-width: 0;
         max-width: 100%;
     }
@@ -4707,26 +4858,102 @@ section:target {
         overflow-wrap: anywhere;
     }
 
+    .tarjeta-materia p,
+    .tarjeta-carrera p,
+    .tarjeta-competencia p,
+    .tarjeta-aplicacion p,
+    .tarjeta-especializacion p {
+        overflow-wrap: break-word;
+    }
+
+    section:target {
+        scroll-margin-top: 140px;
+    }
+
 }
 
+@media screen and (max-width: 767px) {
+
+    html,
+    body.pagina-ciencias {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    .concepto,
+    .objetivos,
+    .areas-conocimiento,
+    .formacion-academica,
+    .competencias-ciencias,
+    .aprendizaje-cientifico,
+    .aplicaciones-ciencias,
+    .proyeccion-academica,
+    .otras-especializaciones,
+    .test-orientacion {
+        overflow-x: clip;
+    }
+
+}
+
+
+
+/* =====================================================
+   RESPONSIVE COMPLETO PARA TABLETS E IPAD
+   768px - 1199px
+===================================================== */
 
 @media screen and (min-width: 768px) and (max-width: 1199px) {
 
 
+    /* =================================================
+       1. CONFIGURACIÓN GENERAL Y DESBORDAMIENTO
+    ================================================= */
 
     html {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: clip;
+
         scroll-padding-top: 125px;
     }
 
     body.pagina-ciencias {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: clip;
+
         font-size: 15px;
     }
 
     section {
+        max-width: 100%;
+
         scroll-margin-top: 125px;
+
+        overflow-x: clip;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    .contenedor-portada,
+    .contenedor-formacion,
+    .contenedor-test,
+    .contenedor-ciencias,
+    .contenido-aprendizaje,
+    .footer-contenido {
+        min-width: 0;
+        max-width: 100%;
     }
 
 
+    /* =================================================
+       2. ENCABEZADO EN UNA SOLA FILA
+    ================================================= */
 
     .encabezado-principal.header-ciencias {
         position: sticky;
@@ -4735,24 +4962,41 @@ section:target {
 
         display: grid;
 
-        grid-template-columns: 68px minmax(0, 1fr);
-        grid-template-rows: auto auto;
+        grid-template-columns:
+            60px
+            minmax(120px, 1fr)
+            auto;
+
+        grid-template-areas:
+            "logo titulo nav";
+
+        grid-template-rows: auto;
 
         align-items: center;
 
-        gap: 13px 20px;
+        gap: 15px;
 
-        padding: 15px 5%;
+        width: 100%;
+        max-width: 100%;
 
-        background: rgba(255, 253, 248, 0.95);
+        padding: 13px 3.5%;
+
+        background: rgba(255, 253, 248, 0.96);
+
+        border-bottom: 1px solid var(--borde-oro);
 
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
     }
 
     .header-ciencias .logo {
-        grid-column: 1;
-        grid-row: 1;
+        grid-area: logo;
+
+        display: grid;
+        place-items: center;
+
+        width: 60px;
+        height: 60px;
 
         justify-self: center;
     }
@@ -4762,58 +5006,102 @@ section:target {
     }
 
     .logo-institucion {
-        width: 65px;
-        height: 65px;
+        width: 58px;
+        height: 58px;
 
         padding: 4px;
+
+        border-width: 1.5px;
     }
 
     .tema-proyecto {
-        grid-column: 2;
-        grid-row: 1;
+        grid-area: titulo;
 
-        min-width: 0;
-
-        font-size: clamp(19px, 2.5vw, 25px);
-        line-height: 1.35;
-    }
-
-
-
-    .menu-navegacion {
-        grid-column: 1 / -1;
-        grid-row: 2;
+        display: block;
 
         width: 100%;
+        min-width: 0;
+
+        font-size: clamp(15px, 1.8vw, 21px);
+
+        line-height: 1.35;
+        letter-spacing: -0.4px;
+
+        text-align: left;
+
+        text-wrap: balance;
+    }
+
+    .menu-navegacion {
+        grid-area: nav;
+
+        display: block;
+
+        width: auto;
+        min-width: 0;
     }
 
     .menu-navegacion ul {
-        justify-content: center;
+        display: flex;
 
-        gap: 18px;
+        flex-direction: row;
 
-        width: 100%;
+        align-items: center;
+        justify-content: flex-end;
+
+        gap: clamp(4px, 0.8vw, 10px);
+
+        width: auto;
+
+        list-style: none;
+    }
+
+    .menu-navegacion li {
+        flex: 0 0 auto;
+
+        min-width: 0;
     }
 
     .menu-navegacion a {
-        min-height: 42px;
+        display: inline-flex;
 
-        padding: 10px 20px;
+        align-items: center;
+        justify-content: center;
 
-        font-size: 13px;
+        min-height: 40px;
 
-        border-radius: 12px;
+        padding: 9px clamp(8px, 1vw, 13px);
+
+        font-size: clamp(11px, 1.15vw, 13px);
+
+        line-height: 1.3;
+
+        white-space: nowrap;
+
+        border-radius: 11px;
+    }
+
+    .menu-navegacion a::after {
+        left: 9px;
+        right: 9px;
+        bottom: 4px;
     }
 
 
+    /* =================================================
+       3. PORTADA PRINCIPAL
+    ================================================= */
+
     .portada-principal.seccion-1 {
+        display: grid;
+
         grid-template-columns:
             minmax(0, 1fr)
             minmax(260px, 37%);
 
         align-items: center;
 
-        gap: clamp(30px, 4vw, 48px);
+        gap: clamp(25px, 4vw, 42px);
 
         min-height: 550px;
 
@@ -4837,7 +5125,9 @@ section:target {
     }
 
     .contenedor-portada {
+        width: 100%;
         max-width: 620px;
+        min-width: 0;
     }
 
     .titulo-principal {
@@ -4863,11 +5153,11 @@ section:target {
         line-height: 1.9;
     }
 
-
-
     .imagen-principal-ciencias {
         width: 100%;
         max-width: 370px;
+
+        min-width: 0;
 
         justify-self: end;
     }
@@ -4896,6 +5186,10 @@ section:target {
     }
 
 
+    /* =================================================
+       4. ESPACIADO GENERAL DE SECCIONES
+    ================================================= */
+
     .concepto,
     .objetivos,
     .areas-conocimiento,
@@ -4908,6 +5202,10 @@ section:target {
         padding: 76px 5%;
     }
 
+    .test-orientacion {
+        padding: 78px 5%;
+    }
+
     .areas-conocimiento::before,
     .competencias-ciencias::before,
     .otras-especializaciones::before {
@@ -4918,13 +5216,20 @@ section:target {
     }
 
 
+    /* =================================================
+       5. ENCABEZADOS Y TEXTOS
+    ================================================= */
+
     .principales-areas,
     .contenido-objetivos,
     .encabezado-formacion,
     .encabezado-seccion-ciencias {
+        width: 100%;
         max-width: 850px;
 
-        margin-bottom: 43px;
+        margin: 0 auto 43px;
+
+        text-align: center;
     }
 
     .titulo-consiste,
@@ -4946,17 +5251,31 @@ section:target {
         line-height: 1.9;
     }
 
+    .etiqueta-formacion,
+    .etiqueta-ciencias {
+        font-size: 11px;
+    }
+
+
+    /* =================================================
+       6. CONCEPTO DE CIENCIAS
+    ================================================= */
 
     .concepto.que-consiste {
+        display: grid;
+
         grid-template-columns:
             minmax(0, 0.95fr)
             minmax(0, 1.05fr);
+
+        align-items: center;
 
         gap: 38px;
     }
 
     .imagen-explicacion {
         width: 100%;
+        min-width: 0;
     }
 
     .imagen-explicacion::before {
@@ -4981,21 +5300,36 @@ section:target {
         border-radius: 22px 52px 22px 22px;
     }
 
+    .titulo-explicacion {
+        min-width: 0;
+    }
+
     .titulo-explicacion .explicacion {
         font-size: 14px;
         line-height: 1.9;
     }
 
 
+    /* =================================================
+       7. OBJETIVOS: CUATRO TARJETAS EN DOS FILAS
+    ================================================= */
+
     .tarjetas {
+        display: grid;
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 21px;
 
-        max-width: 850px;
+        width: 100%;
+        max-width: 950px;
+
+        margin: 0 auto;
     }
 
     .explicacion-article {
+        min-width: 0;
+
         padding: 27px 23px 29px;
     }
 
@@ -5013,20 +5347,30 @@ section:target {
     }
 
 
+    /* =================================================
+       8. ÁREAS DEL CONOCIMIENTO: DOS COLUMNAS
+    ================================================= */
 
     .areas-articles {
+        display: grid;
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 22px;
 
-        max-width: 900px;
+        width: 100%;
+        max-width: 950px;
+
+        margin: 0 auto;
     }
 
     .areas {
         min-width: 0;
+        width: 100%;
     }
 
     .imagen-areas {
+        width: 100%;
         height: auto;
 
         aspect-ratio: 16 / 10;
@@ -5046,9 +5390,15 @@ section:target {
     }
 
 
+    /* =================================================
+       9. MATERIAS: DOS COLUMNAS
+    ================================================= */
 
     .contenedor-formacion {
+        width: 100%;
         max-width: 1050px;
+
+        margin: 0 auto;
     }
 
     .encabezado-formacion {
@@ -5056,7 +5406,11 @@ section:target {
     }
 
     .encabezado-categoria {
+        display: grid;
+
         grid-template-columns: auto minmax(0, 1fr);
+
+        align-items: start;
 
         gap: 19px;
 
@@ -5083,12 +5437,21 @@ section:target {
     }
 
     .materias-formacion {
+        display: grid;
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
+        align-items: stretch;
+
         gap: 21px;
+
+        width: 100%;
     }
 
     .tarjeta-materia {
+        min-width: 0;
+        width: 100%;
+
         padding: 27px 23px 29px;
     }
 
@@ -5109,13 +5472,21 @@ section:target {
     }
 
 
+    /* =================================================
+       10. CIERRE DE FORMACIÓN
+    ================================================= */
 
     .cierre-formacion {
+        display: grid;
+
         grid-template-columns: auto minmax(0, 1fr);
+
+        align-items: center;
 
         gap: 23px;
 
         margin-top: 48px;
+
         padding: 32px 30px;
 
         border-radius: 26px;
@@ -5138,13 +5509,26 @@ section:target {
     }
 
 
+    /* =================================================
+       11. COMPETENCIAS: CUATRO TARJETAS EN DOS FILAS
+    ================================================= */
+
     .rejilla-competencias {
+        display: grid;
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
+        align-items: stretch;
+
         gap: 21px;
+
+        width: 100%;
     }
 
     .tarjeta-competencia {
+        min-width: 0;
+        width: 100%;
+
         padding: 26px 22px;
     }
 
@@ -5169,9 +5553,14 @@ section:target {
     }
 
 
+    /* =================================================
+       12. IMAGEN DE COMPETENCIAS
+    ================================================= */
 
     .imagen-competencias {
         width: min(100%, 760px);
+
+        height: auto;
 
         margin: 39px auto 0;
         padding: 10px;
@@ -5183,18 +5572,34 @@ section:target {
         inset: 19px;
     }
 
+    .imagen-competencias img {
+        width: 100%;
+        height: 100%;
+    }
 
+
+    /* =================================================
+       13. APRENDIZAJE CIENTÍFICO
+    ================================================= */
 
     .contenido-aprendizaje {
+        display: grid;
+
         grid-template-columns:
             minmax(0, 0.9fr)
             minmax(0, 1.1fr);
 
+        align-items: center;
+
         gap: 33px;
+
+        width: 100%;
     }
 
     .imagen-aprendizaje {
         width: 100%;
+        min-width: 0;
+
         height: auto;
 
         aspect-ratio: 4 / 5;
@@ -5202,14 +5607,30 @@ section:target {
         border-radius: 24px 48px 22px 22px;
     }
 
+    .imagen-aprendizaje img {
+        width: 100%;
+        height: 100%;
+    }
+
     .etapas-aprendizaje {
+        display: flex;
+        flex-direction: column;
+
         gap: 13px;
+
+        min-width: 0;
     }
 
     .etapa-cientifica {
+        display: grid;
+
         grid-template-columns: 43px minmax(0, 1fr);
 
+        align-items: start;
+
         gap: 14px;
+
+        min-width: 0;
 
         padding: 18px 15px;
     }
@@ -5239,23 +5660,35 @@ section:target {
     }
 
 
+    /* =================================================
+       14. APLICACIONES: DOS COLUMNAS Y DOS FILAS
+    ================================================= */
+
     .rejilla-aplicaciones {
+        display: grid;
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 20px;
 
+        width: 100%;
         max-width: 100%;
     }
 
     .tarjeta-aplicacion {
+        display: grid;
+
         grid-template-columns: minmax(0, 1fr);
 
         min-width: 0;
+        width: 100%;
 
         border-radius: 21px;
     }
 
     .imagen-aplicacion {
+        width: 100%;
+
         min-height: 0;
         height: auto;
 
@@ -5263,10 +5696,13 @@ section:target {
     }
 
     .imagen-aplicacion img {
+        width: 100%;
         height: 100%;
     }
 
     .contenido-aplicacion {
+        min-width: 0;
+
         padding: 23px 20px 25px;
     }
 
@@ -5280,13 +5716,24 @@ section:target {
     }
 
 
+    /* =================================================
+       15. CARRERAS: DOS COLUMNAS
+    ================================================= */
+
     .rejilla-carreras {
+        display: grid;
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 21px;
+
+        width: 100%;
     }
 
     .tarjeta-carrera {
+        min-width: 0;
+        width: 100%;
+
         padding: 27px 22px;
     }
 
@@ -5311,6 +5758,10 @@ section:target {
     }
 
 
+    /* =================================================
+       16. TEST DE ORIENTACIÓN
+    ================================================= */
+
     .test-orientacion {
         padding: 78px 5%;
     }
@@ -5332,15 +5783,26 @@ section:target {
     }
 
     .contenedor-test {
+        display: grid;
+
         grid-template-columns:
             minmax(0, 1.05fr)
             minmax(0, 0.95fr);
 
+        align-items: center;
+
         gap: 38px;
+
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .contenido-test {
+        min-width: 0;
     }
 
     .contenido-test h2 {
-        font-size: clamp(33px, 4vw, 42px);
+        font-size: clamp(31px, 4vw, 42px);
     }
 
     .contenido-test p {
@@ -5349,11 +5811,18 @@ section:target {
     }
 
     .boton-test {
+        max-width: 100%;
+
         min-height: 54px;
 
         padding: 14px 19px;
 
         font-size: 13px;
+    }
+
+    .imagen-test {
+        width: 100%;
+        min-width: 0;
     }
 
     .imagen-test img {
@@ -5366,27 +5835,39 @@ section:target {
     }
 
 
+    /* =================================================
+       17. OTRAS ESPECIALIZACIONES
+    ================================================= */
+
     .rejilla-especializaciones {
+        display: grid;
+
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 22px;
 
+        width: 100%;
         max-width: 100%;
     }
 
     .tarjeta-especializacion {
         min-width: 0;
+        width: 100%;
 
         border-radius: 24px;
     }
 
     .imagen-especializacion {
+        width: 100%;
         height: auto;
 
         aspect-ratio: 16 / 10;
     }
 
     .contenido-especializacion {
+        width: 100%;
+        min-width: 0;
+
         padding: 25px 22px 27px;
     }
 
@@ -5399,32 +5880,52 @@ section:target {
         line-height: 1.85;
     }
 
-
-
     .contenido-especializacion > a {
+        display: flex;
+
         width: 100%;
         max-width: 100%;
 
         margin-top: 19px;
+
         padding: 12px 15px;
 
         font-size: 12px;
         line-height: 1.5;
+
+        text-align: center;
+
+        overflow-wrap: anywhere;
     }
 
 
-    
+    /* =================================================
+       18. PIE DE PÁGINA
+    ================================================= */
+
     .footer-ciencias {
         margin-top: 55px;
+
         padding: 30px 5%;
     }
 
     .footer-contenido {
+        display: flex;
+
         flex-direction: row;
+
         align-items: center;
         justify-content: space-between;
 
         gap: 24px;
+
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .footer-contenido > div {
+        min-width: 0;
+        max-width: 48%;
     }
 
     .footer-contenido h3 {
@@ -5436,7 +5937,10 @@ section:target {
     }
 
     .footer-derecha {
+        width: auto;
         max-width: 48%;
+
+        min-width: 0;
 
         text-align: right;
     }
@@ -5448,22 +5952,50 @@ section:target {
     }
 
 
+    /* =================================================
+       19. CONTROL DE ANCHOS Y DESBORDAMIENTOS
+    ================================================= */
+
+    .tarjetas,
+    .areas-articles,
+    .materias-formacion,
+    .rejilla-competencias,
+    .rejilla-aplicaciones,
+    .rejilla-carreras,
+    .rejilla-especializaciones {
+        min-width: 0;
+        max-width: 100%;
+    }
+
     .tarjeta-materia,
     .areas,
     .explicacion-article,
     .tarjeta-competencia,
     .tarjeta-carrera,
     .tarjeta-aplicacion,
-    .tarjeta-especializacion {
-        min-width: 0;
-    }
-
-    .contenedor-portada,
-    .contenedor-test,
-    .contenedor-formacion,
-    .contenido-aprendizaje {
+    .tarjeta-especializacion,
+    .encabezado-categoria,
+    .etapa-cientifica {
         min-width: 0;
         max-width: 100%;
+    }
+
+    .tarjeta-materia p,
+    .tarjeta-carrera p,
+    .tarjeta-competencia p,
+    .tarjeta-aplicacion p,
+    .tarjeta-especializacion p,
+    .encabezado-categoria p {
+        overflow-wrap: break-word;
+    }
+
+    .boton-test,
+    .contenido-especializacion > a {
+        overflow-wrap: anywhere;
+    }
+
+    section:target {
+        scroll-margin-top: 125px;
     }
 
 }
