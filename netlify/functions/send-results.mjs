@@ -253,8 +253,8 @@ export default async (request) => {
         );
     }
 
-    const claveResend = process.env.RESEND_API_KEY;
-    const remitente = process.env.RESULTS_FROM_EMAIL;
+    const urlAppsScript = process.env.GAS_WEB_APP_URL;
+    const secretoAppsScript = process.env.DESCUBREDS_SECRET;
     const claveTurnstile = process.env.TURNSTILE_SECRET_KEY;
     const origenPermitido = process.env.SITE_ORIGIN;
 
@@ -263,7 +263,8 @@ export default async (request) => {
 if (
     !claveTurnstile ||
     !origenPermitido ||
-    (!modoPrueba && (!claveResend || !remitente))
+    !urlAppsScript ||
+    !secretoAppsScript
 ) {
     return responder(
         { error: "El servicio de envío todavía no está configurado." },
@@ -455,44 +456,47 @@ if (
 
         const correo = crearCorreo(datosCorreo, prueba);
 
-        const respuestaEnvio = await fetch(
-            "https://api.resend.com/emails",
-            {
-                method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${claveResend}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    from: remitente,
-                    to: [email],
-                    subject: `Tus resultados de ${prueba.nombre} | DescubreDS`,
-                    html: correo.html,
-                    text: correo.text
-                })
-            }
-        );
+        const respuestaGoogle = await fetch(urlAppsScript, {
+    method: "POST",
+    redirect: "follow",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        secret: secretoAppsScript,
+        email,
+        subject: `Tus resultados de ${prueba.nombre} | DescubreDS`,
+        html: correo.html,
+        text: correo.texto
+    })
+});
 
-        if (!respuestaEnvio.ok) {
-            console.error(
-                "El proveedor de correo rechazó una solicitud.",
-                respuestaEnvio.status
-            );
+const resultadoGoogle = await respuestaGoogle.json();
 
-            return responder(
-                { error: "No se pudo enviar el correo. Inténtalo nuevamente." },
-                502
-            );
-        }
+if (!respuestaGoogle.ok || resultadoGoogle.ok !== true) {
+    console.error(
+        "Google Apps Script no pudo completar el envío.",
+        respuestaGoogle.status
+    );
 
-        return responder({
-            ok: true,
-            message: "Los resultados se enviaron correctamente."
-        });
+    return responder(
+        {
+            error: resultadoGoogle.error ||
+                "No se pudo enviar el correo."
+        },
+        502
+    );
+}
+
+return responder({
+    ok: true,
+    message: "Los resultados se enviaron correctamente."
+});
 
     } catch (error) {
         console.error(
-            "Error interno durante el envío de resultados."
+            "Error interno durante el envío de resultados.",
+            error
         );
 
         return responder(
