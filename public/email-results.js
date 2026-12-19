@@ -113,7 +113,7 @@
 
                             mostrarEstado(
                                 estado,
-                                "¡Tus resultados fueron enviados correctamente!",
+                                "¡Tu certificado de resultados fue enviado correctamente!",
                                 "exito"
                             );
 
@@ -123,7 +123,7 @@
                             mostrarEstado(
                                 estado,
                                 error.message ||
-                                "No se pudo enviar el correo. Inténtalo nuevamente.",
+                                "No se pudo enviar el certificado. Inténtalo nuevamente.",
                                 "error"
                             );
 
