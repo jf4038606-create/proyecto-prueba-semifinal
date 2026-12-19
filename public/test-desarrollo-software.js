@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const pantallaResultados = document.getElementById("pantalla-resultados");
 
     const botonComenzar = document.getElementById("comenzar");
+    const campoNombre = document.getElementById("nombre-estudiante");
     const campoCorreo = document.getElementById("correo-estudiante");
     const aceptacionCorreo = document.getElementById("aceptacion-correo");
     const botonAnterior = document.getElementById("anterior");
@@ -257,6 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let preguntaActual = 0;
     let respuestas = new Array(preguntas.length).fill(null);
     let correoEstudiante = "";
+    let nombreEstudiante = "";
 
 
 
@@ -276,6 +278,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function comenzarTest() {
 
+    campoNombre.value = campoNombre.value.trim();
+
+    if (!campoNombre.checkValidity()) {
+        campoNombre.reportValidity();
+        return;
+    }
+
     campoCorreo.value = campoCorreo.value.trim();
 
     if (!campoCorreo.checkValidity()) {
@@ -288,6 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    nombreEstudiante = campoNombre.value;
     correoEstudiante = campoCorreo.value;
 
     preguntaActual = 0;
@@ -804,6 +814,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const intereses = calcularIntereses();
 
         const datosEnvio = {
+            nombre: nombreEstudiante,
             email: correoEstudiante,
             specialty: "desarrollo-software",
             score: resultado,
