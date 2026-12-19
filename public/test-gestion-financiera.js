@@ -158,6 +158,7 @@ const zonaTest = document.getElementById("test-vocacional");
 const formulario = document.getElementById("form-test");
 
 const datosCorreoTest = document.getElementById("datos-correo-test");
+const campoNombre = document.getElementById("nombre-estudiante");
 const campoCorreo = document.getElementById("correo-estudiante");
 const aceptacionCorreo = document.getElementById("aceptacion-correo");
 const botonIniciarTest = document.getElementById("btn-iniciar-test");
@@ -191,9 +192,18 @@ let preguntaActual = 0;
 
 let respuestas = Array(preguntas.length).fill(null);
 
+let nombreEstudiante = "";
+
 let correoEstudiante = "";
 
 function iniciarTest() {
+
+    campoNombre.value = campoNombre.value.trim();
+
+    if (!campoNombre.checkValidity()) {
+        campoNombre.reportValidity();
+        return;
+    }
 
     campoCorreo.value = campoCorreo.value.trim();
 
@@ -213,6 +223,8 @@ function iniciarTest() {
         return;
     }
 
+
+    nombreEstudiante = campoNombre.value;
     correoEstudiante = campoCorreo.value;
 
     preguntaActual = 0;
@@ -697,6 +709,8 @@ recomendaciones.forEach((texto) => {
     const preguntasDestacadas = obtenerPreguntasDestacadas();
 
 const datosEnvio = {
+    nombre: nombreEstudiante,
+
     email: correoEstudiante,
 
     specialty: "gestion-financiera",
