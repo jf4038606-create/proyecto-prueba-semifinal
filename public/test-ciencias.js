@@ -6,6 +6,7 @@ const panelPreguntas = document.getElementById("panel-preguntas");
 const panelResultados = document.getElementById("panel-resultados");
 
 const botonComenzar = document.getElementById("boton-comenzar");
+const campoNombre = document.getElementById("nombre-estudiante");
 const campoCorreo = document.getElementById("correo-estudiante");
 const aceptacionCorreo = document.getElementById("aceptacion-correo");
 const botonAnterior = document.getElementById("boton-anterior");
@@ -198,6 +199,7 @@ const informacionAreas = {
 
 
 let indiceActual = 0;
+let nombreEstudiante = "";
 let correoEstudiante = "";
 
 /*
@@ -214,6 +216,13 @@ let testIniciado = false;
 
 function comenzarTest() {
 
+        campoNombre.value = campoNombre.value.trim();
+
+    if (!campoNombre.checkValidity()) {
+        campoNombre.reportValidity();
+        return;
+    }
+
     campoCorreo.value = campoCorreo.value.trim();
 
     if (!campoCorreo.checkValidity()) {
@@ -226,6 +235,7 @@ function comenzarTest() {
         return;
     }
 
+    nombreEstudiante = campoNombre.value;
     correoEstudiante = campoCorreo.value;
 
     testIniciado = true;
@@ -743,6 +753,8 @@ function mostrarResultados() {
         behavior: "smooth"
     });
     const datosEnvio = {
+    nombre: nombreEstudiante,
+    
     email: correoEstudiante,
 
     specialty: "ciencias",
