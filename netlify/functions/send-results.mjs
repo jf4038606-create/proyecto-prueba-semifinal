@@ -88,34 +88,43 @@ async function verificarTurnstile(token, clave, dominio) {
 }
 
 function crearCorreo(datos, prueba) {
-    const puntuacion = prueba.puntuacionMaxima === 100
-        ? `${datos.score}%`
-        : `${datos.score} de 30 puntos`;
+        const temas = {
+        "Desarrollo de Software": {
+            principal: "#245B9E",
+            oscuro: "#173B68",
+            claro: "#EDF4FC",
+            borde: "#A9C8EA",
+            detalle: "#397AC2"
+        },
 
-    const interesesHTML = datos.highlights.map(interes => `
-        <li style="margin-bottom:14px;">
-            <strong>${escaparHTML(interes.title)}</strong>
-            <p>${escaparHTML(interes.description)}</p>
-            ${interes.metric
-                ? `<small>${escaparHTML(interes.metric)}</small>`
-                : ""}
-        </li>
-    `).join("");
+        "Ciencias": {
+            principal: "#287A55",
+            oscuro: "#174B35",
+            claro: "#EEF7F0",
+            borde: "#B7D8C0",
+            detalle: "#B28B43"
+        },
 
-    const recomendacionesHTML = datos.recommendations.map(texto => `
-        <li style="margin-bottom:9px;">
-            ${escaparHTML(texto)}
-        </li>
-    `).join("");
+        "Gestión Financiera y Contable": {
+            principal: "#7152A0",
+            oscuro: "#45316C",
+            claro: "#F4F0FA",
+            borde: "#D1C1E6",
+            detalle: "#C09A4B"
+        }
+    };
 
-    const interesesTexto = datos.highlights.map(interes =>
-        `${interes.title}: ${interes.description}` +
-        (interes.metric ? ` (${interes.metric})` : "")
-    ).join("\n\n");
+    const tema = temas[prueba.nombre];
+    const fecha = new Intl.DateTimeFormat("es-EC", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "America/Guayaquil"
+    }).format(new Date());
 
-    const recomendacionesTexto = datos.recommendations
-        .map(texto => `- ${texto}`)
-        .join("\n");
+   
+    const puntuacion = `${datos.score} / ${prueba.puntuacionMaxima}`;
+
 
     const html = `
         <!DOCTYPE html>
@@ -123,7 +132,7 @@ function crearCorreo(datos, prueba) {
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>Tus resultados de DescubreDS</title>
+            <title>Certificado de resultados | DescubreDS</title>
         </head>
         <body style="
             margin:0;
@@ -140,107 +149,227 @@ function crearCorreo(datos, prueba) {
                 background:#ffffff;
                 border-radius:16px;
             ">
-                <h1 style="color:#174d3e;">
-                    DescubreDS
-                </h1>
+                <div style="
+    text-align:center;
+    padding:10px 10px 22px;
+    border-bottom:2px solid ${tema.borde};
+">
 
-                <p>
-                    ¡Gracias por completar tu test de orientación académica!
-                </p>
+    <p style="
+        margin:0;
+        color:${tema.principal};
+        font-size:12px;
+        font-weight:bold;
+        letter-spacing:1px;
+    ">
+        UNIDAD EDUCATIVA FISCAL DOLORES SUCRE
+    </p>
 
-                <h2 style="color:#174d3e;">
-                    ${escaparHTML(prueba.nombre)}
-                </h2>
+    <h1 style="
+        margin:12px 0 4px;
+        color:${tema.oscuro};
+        font-size:30px;
+        letter-spacing:2px;
+    ">
+        DESCUBREDS
+    </h1>
 
-                <p>
-                    <strong>${escaparHTML(datos.resultTitle)}</strong>
-                </p>
+    <p style="
+        margin:0;
+        color:#697586;
+        font-size:12px;
+        font-weight:bold;
+        letter-spacing:2px;
+    ">
+        TÚ ELIGES TU FUTURO
+    </p>
 
-                <p>
-                    ${escaparHTML(datos.resultDescription)}
-                </p>
+    </div>
+
+        <h2 style="
+          margin:28px 0 5px;
+          color:${tema.oscuro};
+          text-align:center;
+          font-size:25px;
+          ">
+           CERTIFICADO DE RESULTADOS
+            </h2>
+
+            <p style="
+             margin:0;
+             color:#758195;
+             text-align:center;
+             font-size:12px;
+             letter-spacing:2px;
+             ">
+            ORIENTACIÓN ACADÉMICA
+            </p>
+
+            <div style="
+    margin:28px 0 22px;
+    padding:24px 15px;
+    text-align:center;
+    background:${tema.claro};
+    border:1px solid ${tema.borde};
+    border-radius:12px;
+">
+
+    <p style="
+        margin:0 0 12px;
+        color:#687586;
+        font-size:12px;
+        font-weight:bold;
+        letter-spacing:1px;
+    ">
+        SE OTORGA EL PRESENTE CERTIFICADO A
+    </p>
+
+    <h2 style="
+        margin:0 0 15px;
+        color:${tema.oscuro};
+        font-size:25px;
+    ">
+        ${escaparHTML(datos.nombre)}
+    </h2>
+
+    <p style="
+        margin:0 0 8px;
+        color:#687586;
+        font-size:13px;
+    ">
+        Por completar el test de orientación académica de:
+    </p>
+
+    <h3 style="
+        margin:0;
+        color:${tema.principal};
+        font-size:19px;
+    ">
+        ${escaparHTML(prueba.nombre)}
+    </h3>
+
+    </div>
 
                 <div style="
-                    margin:22px 0;
-                    padding:18px;
-                    background:#f0faf4;
-                    border-radius:12px;
-                ">
-                    <strong>Tu puntuación:</strong>
-                    <p style="
-                        margin:5px 0;
-                        color:#19765a;
-                        font-size:30px;
-                        font-weight:bold;
-                    ">
-                        ${escaparHTML(puntuacion)}
-                    </p>
-                </div>
+    margin:25px 0;
+    padding:25px 18px;
+    background:${tema.claro};
+    border:1px solid ${tema.borde};
+    border-radius:14px;
+    text-align:center;
+">
 
-                ${datos.summary ? `
-                    <h3>Resumen de tus intereses</h3>
-                    <p>${escaparHTML(datos.summary)}</p>
-                ` : ""}
+    <p style="
+        margin:0 0 10px;
+        color:${tema.oscuro};
+        font-size:12px;
+        font-weight:bold;
+        letter-spacing:1px;
+    ">
+        RESULTADO OBTENIDO
+    </p>
 
-                <h3>Resultados de tus intereses</h3>
-                <ul style="padding-left:22px;">
-                    ${interesesHTML}
-                </ul>
+    <p style="
+        margin:8px 0;
+        color:${tema.principal};
+        font-size:36px;
+        font-weight:bold;
+    ">
+        ${escaparHTML(puntuacion)}
+    </p>
 
-                ${datos.recommendations.length ? `
-                    <h3>¿Qué puedes explorar?</h3>
-                    <ul style="padding-left:22px;">
-                        ${recomendacionesHTML}
-                    </ul>
-                ` : ""}
+    <p style="
+        margin:8px 0 0;
+        color:${tema.oscuro};
+        font-size:15px;
+        font-weight:bold;
+    ">
+        ${escaparHTML(datos.resultTitle)}
+    </p>
+
+</div>
 
                 <p style="
-                    margin-top:25px;
-                    padding-top:18px;
-                    border-top:1px solid #e1eae3;
-                    color:#68786e;
-                    font-size:12px;
-                ">
-                    Este resultado es orientativo. No determina tus
-                    capacidades ni decide qué especialidad debes elegir.
-                </p>
+    margin:20px 0;
+    padding-top:15px;
+    border-top:1px solid ${tema.borde};
+    color:#687586;
+    font-size:12px;
+    text-align:center;
+">
+    Fecha de emisión:
+    <strong>${escaparHTML(fecha)}</strong>
+</p>
 
-                <p style="color:#174d3e;font-weight:bold;">
-                    Unidad Educativa Fiscal Dolores Sucre
-                </p>
-                <p style="font-size:12px;color:#68786e;">
-                    Proyecto de orientación académica · DescubreDS
-                </p>
+                <div style="
+    margin-top:28px;
+    padding:18px;
+    background:${tema.claro};
+    border:1px solid ${tema.borde};
+    border-radius:10px;
+    text-align:center;
+">
+
+    <p style="
+        margin:0 0 8px;
+        color:${tema.oscuro};
+        font-size:13px;
+        font-weight:bold;
+    ">
+        IMPORTANTE
+    </p>
+
+    <p style="
+        margin:0;
+        color:#536173;
+        font-size:12px;
+        line-height:1.7;
+    ">
+        Este certificado presenta los resultados de una
+        evaluación de orientación académica. Su contenido
+        es exclusivamente orientativo y no constituye una
+        certificación oficial de aptitudes ni determina
+        la especialidad que debe elegir el estudiante.
+    </p>
+
+</div>
+
+               <p style="font-size:12px;color:${tema.principal};">
+    Proyecto de orientación académica · DescubreDS
+               </p>
             </main>
         </body>
         </html>
     `;
 
     const texto = `
-DescubreDS - Resultados de orientación académica
+DESCUBREDS
+TÚ ELIGES TU FUTURO
 
-Test: ${prueba.nombre}
+CERTIFICADO DE RESULTADOS
+ORIENTACIÓN ACADÉMICA
+
+Se otorga el presente certificado a:
+
+${datos.nombre}
+
+Especialidad:
+${prueba.nombre}
+
+RESULTADO OBTENIDO:
+${puntuacion}
 
 ${datos.resultTitle}
 
-${datos.resultDescription}
+Fecha de emisión:
+${fecha}
 
-Puntuación: ${puntuacion}
-
-${datos.summary ? `Resumen:\n${datos.summary}\n\n` : ""}
-
-Intereses:
-${interesesTexto}
-
-¿Qué puedes explorar?
-${recomendacionesTexto}
-
-Este resultado es orientativo y no determina tus capacidades
-ni decide qué especialidad debes elegir.
+Este resultado es orientativo y no constituye
+una certificación oficial de aptitudes.
 
 Unidad Educativa Fiscal Dolores Sucre
-Proyecto de orientación académica · DescubreDS
-    `.trim();
+Proyecto DescubreDS
+`.trim();
 
     return { html, texto };
 }
@@ -322,8 +451,16 @@ if (
     }
 
     const email = limpiarTexto(contenido.email, 254);
+    const nombre = limpiarTexto(contenido.nombre, 100);
 
     const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!nombre) {
+    return responder(
+        { error: "Debes escribir tu nombre completo." },
+        400
+    );
+    }
 
     if (!formatoCorreo.test(email)) {
         return responder(
@@ -445,6 +582,7 @@ if (
       }
 
         const datosCorreo = {
+            nombre,
             email,
             score,
             resultTitle,
@@ -465,7 +603,7 @@ if (
     body: JSON.stringify({
         secret: secretoAppsScript,
         email,
-        subject: `Tus resultados de ${prueba.nombre} | DescubreDS`,
+        subject: `Certificado de resultados de ${prueba.nombre} | DescubreDS`,
         html: correo.html,
         text: correo.texto
     })
@@ -490,7 +628,7 @@ if (!respuestaGoogle.ok || resultadoGoogle.ok !== true) {
 
 return responder({
     ok: true,
-    message: "Los resultados se enviaron correctamente."
+    message: "El certificado de resultados se envió correctamente."
 });
 
     } catch (error) {
