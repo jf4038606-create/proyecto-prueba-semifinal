@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+    <meta name="description" content="Conoce los proyectos y trabajos realizados por los estudiantes de la Unidad Educativa Fiscal Dolores Sucre.">
+
+    <title>Proyectos y trabajos | DescubreDS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="trabajos-reales.css">
+    <script src="trabajos-reales.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="site-header__brand">
+            DescubreDS
+        </div>
+
+        <nav class="site-header__navigation" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+
+            <div class="hero__background" role="img" aria-label="Fotografía panorámica relacionada con educación, tecnología y creatividad"></div>
+
+            <div class="hero__content">
+                <p class="hero__eyebrow">
+                    UNIDAD EDUCATIVA FISCAL DOLORES SUCRE
+                </p>
+
+                <h1 class="hero__title" id="hero-title">
+                    Proyectos y trabajos
+                </h1>
+
+                <p class="hero__description">
+                    Descubre las ideas, creaciones y experiencias de nuestros estudiantes a través de los trabajos realizados en cada especialidad.
+                </p>
+
+                <a href="#especialidades" class="hero__link">
+                    Explorar proyectos
+                </a>
+            </div>
+
+        </section>
+
+        <section class="specialties" id="especialidades" aria-labelledby="specialties-title">
+
+            <div class="section-heading">
+                <p class="section-heading__eyebrow">
+                    NUESTRAS ESPECIALIDADES
+                </p>
+
+                <h2 class="section-heading__title" id="specialties-title">
+                    Conoce lo que hacemos
+                </h2>
+
+                <p class="section-heading__description">
+                    Explora los trabajos y proyectos desarrollados por los estudiantes de nuestra institución.
+                </p>
+            </div>
+
+            <div class="specialties__grid">
+
+                <button class="specialty-card" type="button"
+                    data-open-specialty="software"
+                    aria-haspopup="dialog"
+                    aria-controls="specialty-dialog">
+
+                    <span class="specialty-card__image specialty-card__image--software" aria-hidden="true"></span>
+
+                    <span class="specialty-card__content">
+                        <span class="specialty-card__name">
+                            Desarrollo de Software
+                        </span>
+
+                        <span class="specialty-card__action">
+                            Explorar trabajos
+                        </span>
+                    </span>
+
+                </button>
+
+                <button class="specialty-card" type="button"
+                    data-open-specialty="gestion"
+                    aria-haspopup="dialog"
+                    aria-controls="specialty-dialog">
+
+                    <span class="specialty-card__image specialty-card__image--gestion" aria-hidden="true"></span>
+
+                    <span class="specialty-card__content">
+                        <span class="specialty-card__name">
+                            Gestión Financiera y Contable
+                        </span>
+
+                        <span class="specialty-card__action">
+                            Explorar trabajos
+                        </span>
+                    </span>
+
+                </button>
+
+                <button class="specialty-card" type="button"
+                    data-open-specialty="ciencias"
+                    aria-haspopup="dialog"
+                    aria-controls="specialty-dialog">
+
+                    <span class="specialty-card__image specialty-card__image--ciencias" aria-hidden="true"></span>
+
+                    <span class="specialty-card__content">
+                        <span class="specialty-card__name">
+                            Ciencias
+                        </span>
+
+                        <span class="specialty-card__action">
+                            Explorar trabajos
+                        </span>
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <dialog class="specialty-dialog" id="specialty-dialog"
+        aria-labelledby="specialty-dialog-title">
+
+        <div class="specialty-dialog__container">
+
+            <header class="specialty-dialog__header">
+
+                <div class="specialty-dialog__heading">
+                    <p class="specialty-dialog__eyebrow">
+                        PROYECTOS ESTUDIANTILES
+                    </p>
+
+                    <h2 class="specialty-dialog__title" id="specialty-dialog-title">
+                        Especialidad
+                    </h2>
+
+                    <p class="specialty-dialog__description" id="specialty-dialog-description">
+                        Explora los trabajos realizados en esta especialidad.
+                    </p>
+                </div>
+
+                <button class="specialty-dialog__close"
+                    type="button"
+                    data-close-specialty
+                    aria-label="Cerrar ventana">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+            </header>
+
+            <div class="specialty-dialog__content">
+
+                <section class="specialty-panel"
+                    data-specialty-panel="software"
+                    aria-label="Proyectos de Desarrollo de Software"
+                    hidden>
+
+                    <div class="projects-grid">
+
+                        <article class="project-card">
+
+                            <button class="project-card__preview"
+                                type="button"
+                                data-open-project="chocomania"
+                                aria-label="Ver detalles del proyecto ChocoManía">
+
+                                <span class="project-card__image project-card__image--chocomania"></span>
+
+                                <span class="project-card__view">
+                                    Ver proyecto
+                                </span>
+
+                            </button>
+
+                            <div class="project-card__information">
+                                <p class="project-card__category">
+                                    Desarrollo web
+                                </p>
+
+                                <h3 class="project-card__title">
+                                    ChocoManía
+                                </h3>
+
+                                <p class="project-card__description">
+                                    Proyecto escolar enfocado en el diseño y desarrollo de un sitio web para una tienda de chocolates.
+                                </p>
+                            </div>
+
+                        </article>
+
+                        <article class="project-card">
+
+                            <button class="project-card__preview"
+                                type="button"
+                                data-open-project="softycakes"
+                                aria-label="Ver detalles del proyecto Softy Cakes">
+
+                                <span class="project-card__image project-card__image--softycakes"></span>
+
+                                <span class="project-card__view">
+                                    Ver proyecto
+                                </span>
+
+                            </button>
+
+                            <div class="project-card__information">
+                                <p class="project-card__category">
+                                    Desarrollo web
+                                </p>
+
+                                <h3 class="project-card__title">
+                                    Softy Cakes
+                                </h3>
+
+                                <p class="project-card__description">
+                                    Proyecto escolar dedicado al diseño y desarrollo de un sitio web para una pastelería.
+                                </p>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                
+                <section class="specialty-panel"
+                      data-specialty-panel="gestion"
+                      aria-label="Proyectos de Gestión Financiera y Contable"
+                      hidden>
+
+                  <div class="projects-grid">
+
+                 <article class="project-card">
+
+                 <button class="project-card__preview"
+                  type="button"
+                  data-open-project="registro-contable"
+                  aria-label="Ver detalles del registro contable en Excel">
+
+                  <span class="project-card__image project-card__image--registro"></span>
+
+                   <span class="project-card__view">
+                    Ver proyecto
+                   </span>
+
+                  </button>
+
+                  <div class="project-card__information">
+
+                 <p class="project-card__category">
+                    Contabilidad
+                 </p>
+
+                 <h3 class="project-card__title">
+                    Registro contable en Excel
+                 </h3>
+
+                 <p class="project-card__description">
+                    Ejemplo de una hoja de cálculo destinada al registro y organización de operaciones contables.
+                 </p>
+
+                     </div>
+
+                 </article>
+
+                  <article class="project-card">
+
+                 <button class="project-card__preview"
+                  type="button"
+                  data-open-project="presupuesto-financiero"
+                  aria-label="Ver detalles del presupuesto financiero">
+
+                  <span class="project-card__image project-card__image--presupuesto"></span>
+
+                  <span class="project-card__view">
+                    Ver proyecto
+                  </span>
+
+                 </button>
+
+                   <div class="project-card__information">
+
+                 <p class="project-card__category">
+                    Análisis financiero
+                 </p>
+
+                 <h3 class="project-card__title">
+                     Presupuesto y análisis financiero
+                 </h3>
+
+                 <p class="project-card__description">
+                    Ejemplo de un presupuesto elaborado en Excel mediante cálculos, tablas y representaciones gráficas.
+                  </p>
+
+                 </div>
+
+                  </article>
+
+                    </div>
+
+                </section>
+
+
+                
+                <section class="specialty-panel"
+                     data-specialty-panel="ciencias"
+                     aria-label="Proyectos de Ciencias"
+                     hidden>
+
+                    <div class="projects-grid">
+
+                     <article class="project-card">
+
+                     <button class="project-card__preview"
+                      type="button"
+                      data-open-project="experimentos-quimica"
+                      aria-label="Ver experimentos de Química">
+
+                      <span class="project-card__image project-card__image--quimica"></span>
+
+                     <span class="project-card__view">
+                      Ver proyecto
+                      </span>
+
+                     </button>
+
+                        <div class="project-card__information">
+
+                            <p class="project-card__category">
+                              Química
+                            </p>
+
+                        <h3 class="project-card__title">
+                              Experimentos de Química
+                        </h3>
+
+                          <p class="project-card__description">
+                              Galería de experimentos realizados durante las actividades académicas de la asignatura de Química.
+                          </p>
+
+                         </div>
+ 
+                      </article>
+
+
+                      <article class="project-card">
+
+                                <button class="project-card__preview"
+                                 type="button"
+                                 data-open-project="investigacion-ciencias"
+                                 aria-label="Ver investigación científica">
+
+                            <span class="project-card__image project-card__image--investigacion"></span>
+
+                           <span class="project-card__view">
+                            Ver proyecto
+                           </span>
+
+                                  </button>
+
+                        <div class="project-card__information">
+
+                                    <p class="project-card__category">
+                                     Investigación científica
+                                     </p>
+
+                            <h3 class="project-card__title">
+                            Investigación de Ciencias
+                            </h3>
+
+                             <p class="project-card__description">
+                           Trabajo de investigación elaborado como actividad académica en la especialidad de Ciencias.
+                             </p>
+
+                      </div>
+
+                     </article>
+
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <dialog class="project-dialog" id="project-dialog"
+        aria-labelledby="project-dialog-title">
+
+        <div class="project-dialog__container">
+
+            <header class="project-dialog__header">
+
+                <div class="project-dialog__heading">
+                    <p class="project-dialog__eyebrow" id="project-dialog-category">
+                        PROYECTO ESTUDIANTIL
+                    </p>
+
+                    <h2 class="project-dialog__title" id="project-dialog-title">
+                        Nombre del proyecto
+                    </h2>
+                </div>
+
+                <button class="project-dialog__close"
+                    type="button"
+                    data-close-project
+                    aria-label="Cerrar proyecto">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+            </header>
+
+            <div class="project-dialog__content">
+
+                <div class="project-gallery">
+
+                    <button class="project-gallery__previous"
+                        type="button"
+                        data-gallery-previous
+                        aria-label="Imagen anterior">
+                        <span aria-hidden="true">&lsaquo;</span>
+                    </button>
+
+                    <div class="project-gallery__main" id="project-gallery-main">
+                    </div>
+
+                    <button class="project-gallery__next"
+                        type="button"
+                        data-gallery-next
+                        aria-label="Imagen siguiente">
+                        <span aria-hidden="true">&rsaquo;</span>
+                    </button>
+
+                    <div class="project-gallery__thumbnails" id="project-gallery-thumbnails">
+                    </div>
+
+                </div>
+
+                <div class="project-information">
+
+                    <h3 class="project-information__title">
+                        Sobre el proyecto
+                    </h3>
+
+                    <p class="project-information__description" id="project-detail-description">
+                    </p>
+
+                    <div class="project-information__resources" id="project-detail-resources">
+                    </div>
+
+                    <a class="project-information__link"
+                        id="project-detail-link"
+                        href=""
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden>
+                        Visitar sitio web
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <footer class="site-footer">
+
+        <p class="site-footer__brand">
+            DescubreDS
+        </p>
+
+        <p class="site-footer__text">
+            Unidad Educativa Fiscal Dolores Sucre
+        </p>
+
+        <p class="site-footer__copyright">
+            Proyectos y trabajos estudiantiles
+        </p>
+
+    </footer>
+
+</body>
+</html>
