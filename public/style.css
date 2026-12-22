@@ -572,15 +572,6 @@ nav a.activo::after {
     box-shadow: var(--sombra);
 }
 
-.numero-seccion {
-    display: inline-block;
-    margin-bottom: 10px;
-    color: var(--celeste);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
 .consejo-texto h3 {
     color: var(--azul-oscuro);
     font-size: 38px;
@@ -1448,3 +1439,284 @@ footer {
    EL PROYECTODE GRADO, YO QUERIA AGREGAR UNA IA PERO MI GRUPO DIJO QUE NO PORQUE ESTARIA DIFICIL,
    TE VEO DESPUES FUTURO
    */
+
+
+
+   /*Este parte es la actualizacion del sitio webDescubreDS*/
+
+
+/* 
+   PROYECTOS Y TRABAJOS
+*/
+
+.trabajos-reales {
+    padding: 100px 6%;
+    background: var(--celeste-claro);
+}
+
+.trabajos-reales-contenido {
+    max-width: 1150px;
+    margin: auto;
+
+    padding: 45px;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 55px;
+
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 28px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.trabajos-reales-texto {
+    max-width: 560px;
+}
+
+.trabajos-reales-etiqueta {
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: var(--celeste);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.trabajos-reales-texto h2 {
+    margin-bottom: 20px;
+
+    color: var(--azul-oscuro);
+    font-size: clamp(32px, 4vw, 47px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.trabajos-reales-texto > p {
+    margin-bottom: 25px;
+
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.trabajos-reales-especialidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-bottom: 30px;
+}
+
+.trabajos-reales-especialidades span {
+    padding: 8px 12px;
+
+    background: var(--celeste-claro);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+
+    color: var(--azul-oscuro);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.trabajos-reales-boton {
+    width: fit-content;
+
+    min-height: 49px;
+    padding: 0 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+
+    background: var(--azul-oscuro);
+    border-radius: 11px;
+
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.trabajos-reales-boton span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.trabajos-reales-boton:hover {
+    background: var(--azul);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(7, 59, 92, 0.18);
+}
+
+.trabajos-reales-boton:hover span {
+    transform: translateX(5px);
+}
+
+.trabajos-reales-imagen {
+    position: relative;
+
+    width: 100%;
+    min-height: 330px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.trabajos-reales-imagen img {
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.6s ease;
+}
+
+.trabajos-reales-imagen:hover img {
+    transform: scale(1.04);
+}
+
+
+
+
+@media (max-width: 1000px) {
+
+    .trabajos-reales {
+        padding: 85px 5%;
+    }
+
+    .trabajos-reales-contenido {
+        grid-template-columns: 1fr;
+        gap: 35px;
+
+        padding: 38px;
+    }
+
+    .trabajos-reales-texto {
+        max-width: 750px;
+        margin: auto;
+        text-align: center;
+    }
+
+    .trabajos-reales-especialidades {
+        justify-content: center;
+    }
+
+    .trabajos-reales-boton {
+        margin: auto;
+    }
+
+    .trabajos-reales-imagen {
+        width: 100%;
+        max-width: 750px;
+        min-height: 350px;
+        margin: auto;
+    }
+
+    .trabajos-reales-imagen img {
+        min-height: 350px;
+    }
+
+}
+
+
+
+@media (max-width: 650px) {
+
+    .trabajos-reales {
+        padding: 70px 18px;
+    }
+
+    .trabajos-reales-contenido {
+        padding: 28px 20px;
+        gap: 30px;
+
+        border-radius: 22px;
+    }
+
+    .trabajos-reales-etiqueta {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .trabajos-reales-texto h2 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .trabajos-reales-texto > p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .trabajos-reales-especialidades {
+        gap: 7px;
+        margin-bottom: 25px;
+    }
+
+    .trabajos-reales-especialidades span {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .trabajos-reales-boton {
+        min-height: 46px;
+        padding: 0 19px;
+        font-size: 12px;
+    }
+
+    .trabajos-reales-imagen {
+        min-height: 220px;
+        border-radius: 15px;
+    }
+
+    .trabajos-reales-imagen img {
+        min-height: 220px;
+    }
+
+}
+
+
+
+@media (min-width: 1600px) {
+
+    .trabajos-reales {
+        padding: 120px 8%;
+    }
+
+    .trabajos-reales-contenido {
+        max-width: 1400px;
+        padding: 60px;
+        gap: 75px;
+        border-radius: 32px;
+    }
+
+    .trabajos-reales-texto h2 {
+        font-size: 52px;
+    }
+
+    .trabajos-reales-texto > p {
+        font-size: 17px;
+    }
+
+    .trabajos-reales-imagen,
+    .trabajos-reales-imagen img {
+        min-height: 420px;
+    }
+
+}
